@@ -1,0 +1,338 @@
+.obsidian-chat {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #080808;
+  position: relative;
+  /* ================= NEW: LOCKED STATE VISUALS ================= */
+  /* ================= COMMAND DOCK ================= */
+}
+.obsidian-chat.state-locked .broadcast-stream {
+  background-image: radial-gradient(circle at center, rgba(16, 163, 127, 0.02) 0%, transparent 70%);
+}
+.obsidian-chat .broadcast-stream {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 16px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  /* ================= NEW: STREAM PLACEHOLDER (LOCKED) ================= */
+}
+.obsidian-chat .broadcast-stream::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 768px) {
+  .obsidian-chat .broadcast-stream {
+    padding: 0 24px;
+  }
+}
+.obsidian-chat .broadcast-stream .stream-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.obsidian-chat .broadcast-stream .stream-placeholder .lock-notice {
+  max-width: 320px;
+  padding: 40px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.obsidian-chat .broadcast-stream .stream-placeholder .lock-notice .lock-icon-wrapper {
+  width: 64px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  color: #525252;
+  opacity: 0.5;
+}
+.obsidian-chat .broadcast-stream .stream-placeholder .lock-notice h3 {
+  color: #fff;
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+.obsidian-chat .broadcast-stream .stream-placeholder .lock-notice p {
+  color: #525252;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0;
+}
+.obsidian-chat .broadcast-stream .stream-intro {
+  height: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.obsidian-chat .broadcast-stream .stream-intro .welcome-spine {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.obsidian-chat .broadcast-stream .stream-intro .welcome-spine .system-tag {
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: #10a37f;
+  border: 1px solid rgba(16, 163, 127, 0.3);
+  background: rgba(16, 163, 127, 0.05);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+.obsidian-chat .broadcast-stream .stream-intro .welcome-spine .user-greet {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #fff;
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .obsidian-chat .broadcast-stream .stream-intro .welcome-spine .user-greet {
+    font-size: 3.5rem;
+    letter-spacing: -2px;
+  }
+}
+.obsidian-chat .broadcast-stream .stream-intro .welcome-spine .editorial-quote {
+  font-size: 1rem;
+  color: #a1a1a1;
+  line-height: 1.6;
+  opacity: 0.8;
+  max-width: 80%;
+}
+.obsidian-chat .broadcast-stream .stream-intro .welcome-spine .editorial-quote .id-highlight {
+  color: #10a37f;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+.obsidian-chat .broadcast-stream .stream-intro .welcome-spine .mood-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.7rem;
+  color: #525252;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.obsidian-chat .broadcast-stream .stream-intro .welcome-spine .mood-indicator .dot {
+  width: 6px;
+  height: 6px;
+  background: #10a37f;
+  border-radius: 50%;
+}
+.obsidian-chat .broadcast-stream .stream-intro .welcome-spine .mood-indicator .dot.pulse {
+  animation: welcome-pulse 2s infinite;
+}
+.obsidian-chat .broadcast-stream .message-list {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 0 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.obsidian-chat .broadcast-stream .system-loader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #525252;
+  font-size: 0.8rem;
+  padding: 20px 0;
+}
+.obsidian-chat .broadcast-stream .system-loader .spin-icon {
+  animation: rotate-loader 1s linear infinite;
+  color: #10a37f;
+}
+.obsidian-chat .command-dock {
+  padding: 20px 16px 30px;
+  background: linear-gradient(to top, #080808 70%, transparent);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  /* ================= NEW: COMMAND DOCK LOCKED STATE ================= */
+}
+.obsidian-chat .command-dock.is-locked {
+  opacity: 0.7;
+}
+.obsidian-chat .command-dock.is-locked .command-wrapper {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.obsidian-chat .command-dock.is-locked .command-wrapper textarea {
+  cursor: not-allowed;
+  filter: blur(0.5px);
+}
+.obsidian-chat .command-dock .command-wrapper {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.obsidian-chat .command-dock .command-wrapper:focus-within {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #1a1a1a;
+}
+.obsidian-chat .command-dock .command-wrapper .input-field {
+  padding: 16px 20px 4px;
+}
+.obsidian-chat .command-dock .command-wrapper .input-field textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: none;
+  max-height: 200px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.obsidian-chat .command-dock .command-wrapper .input-field textarea::-webkit-scrollbar {
+  display: none;
+}
+.obsidian-chat .command-dock .command-wrapper .input-field textarea::-moz-placeholder {
+  color: #525252;
+}
+.obsidian-chat .command-dock .command-wrapper .input-field textarea::placeholder {
+  color: #525252;
+}
+.obsidian-chat .command-dock .command-wrapper .input-controls {
+  padding: 8px 12px 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* ================= SEND BUTTON (FIXED) ================= */
+}
+.obsidian-chat .command-dock .command-wrapper .input-controls .shortcut-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #525252;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+.obsidian-chat .command-dock .command-wrapper .input-controls .send-trigger {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.obsidian-chat .command-dock .command-wrapper .input-controls .send-trigger .btn-icon,
+.obsidian-chat .command-dock .command-wrapper .input-controls .send-trigger svg {
+  width: 18px;
+  height: 18px;
+  color: #525252;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.obsidian-chat .command-dock .command-wrapper .input-controls .send-trigger:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+.obsidian-chat .command-dock .command-wrapper .input-controls .send-trigger.active {
+  background: #fff;
+}
+.obsidian-chat .command-dock .command-wrapper .input-controls .send-trigger.active .btn-icon,
+.obsidian-chat .command-dock .command-wrapper .input-controls .send-trigger.active svg {
+  color: #000;
+  transform: translateX(1px);
+}
+.obsidian-chat .command-dock .command-wrapper .input-controls .send-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+.obsidian-chat .command-dock .command-wrapper .input-controls .send-trigger.loading-active {
+  background: rgba(255, 255, 255, 0.08);
+}
+.obsidian-chat .command-dock .command-wrapper .input-controls .send-trigger.loading-active .btn-icon,
+.obsidian-chat .command-dock .command-wrapper .input-controls .send-trigger.loading-active svg {
+  animation: rotate-loader 1s linear infinite;
+  color: #10a37f;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes rotate-loader {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes welcome-pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 163, 127, 0.4);
+  }
+  70% {
+    transform: scale(1.3);
+    box-shadow: 0 0 0 10px rgba(16, 163, 127, 0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.message-wrapper {
+  position: relative;
+}
+.message-wrapper .copy-btn {
+  position: absolute;
+  right: -40px;
+  top: 10px;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: #666;
+  opacity: 0;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.message-wrapper .copy-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #10a37f;
+}
+.message-wrapper .copy-btn.copied {
+  color: #10a37f;
+  border-color: #10a37f;
+  opacity: 1;
+}
+.message-wrapper:hover .copy-btn {
+  opacity: 1;
+  right: 0px;
+}/*# sourceMappingURL=ChatContainer.css.map */
